@@ -187,6 +187,14 @@ final class SearchListViewController: UIViewController {
         setupEmptyState()
         bindViewModel()
 
+        #if DEBUG
+        if let state = ScreenshotState.current {
+            apply(state)
+            if ScreenshotElements.isRequested { Task { await ScreenshotElements.export() } }
+            return
+        }
+        #endif
+
         // Focus the search bar on launch
         DispatchQueue.main.async {
             self.searchBar.becomeFirstResponder()
@@ -370,6 +378,23 @@ final class SearchListViewController: UIViewController {
         let host = UIHostingController(rootView: detailView)
         navigationController?.pushViewController(host, animated: true)
     }
+
+    #if DEBUG
+    /// Open a screenshot state. The search bar stays unfocused: a blinking cursor is never the same twice.
+    private func apply(_ state: ScreenshotState) {
+        searchBar.text = state.searchText
+        viewModel.searchText = state.searchText
+        viewModel.activeFilters = state.filters
+
+        guard let detailWord = state.detailWord else { return }
+        viewModel.$searchResults
+            .compactMap { results in results.first { $0.word == detailWord } }
+            .first()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] word in self?.pushWordDetail(word) }
+            .store(in: &cancellables)
+    }
+    #endif
 
     private func presentSettings() {
         let settingsView = NavigationStack {

@@ -42,4 +42,13 @@ final class Pa_piaTests: XCTestCase {
             }
         }
     }
+
+    /// The seeded results must be words the app could really show for that search.
+    func testScreenshotResultsMatchTheirSearch() async {
+        let words = ScreenshotState.answers["sp=?ai*"] ?? []
+        XCTAssertFalse(words.isEmpty)
+        XCTAssertTrue(words.allSatisfy { $0.dropFirst().hasPrefix("ai") })
+        XCTAssertEqual(Set(words).count, words.count)
+        XCTAssertTrue(words.contains(ScreenshotState.detail.detailWord ?? ""))
+    }
 }

@@ -119,6 +119,12 @@ struct ContentView: View {
         })
         .searchFocused($searchFocused)
         .task {
+            #if DEBUG && os(macOS)
+            if let screenshot = ScreenshotState.current {
+                await present(screenshot)
+                return
+            }
+            #endif
             searchFocused = true
         }
         .onChange(of: model.searchText) { oldValue, newValue in
@@ -205,6 +211,23 @@ struct ContentView: View {
         EmptyView()
 #endif
     }
+
+    #if DEBUG && os(macOS)
+    /// Open a screenshot state. The search field stays unfocused: a blinking cursor is never the same twice.
+    private func present(_ screenshot: ScreenshotState) async {
+        model.searchText = screenshot.searchText
+        model.activeFilters = screenshot.filters
+        while model.searchResults.isEmpty && !screenshot.searchText.isEmpty {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        state.selection = model.searchResults.first { $0.word == screenshot.detailWord }
+        await ScreenshotWindow.present(size: CGSize(width: 1080, height: 720)) { window in
+            window.makeFirstResponder(nil)
+            // Wide enough for the longest word next to four badges.
+            window.contentView?.firstDescendant(NSSplitView.self)?.setPosition(260, ofDividerAt: 0)
+        }
+    }
+    #endif
 
     private var shouldShowResultsFooter: Bool {
         !model.searchText.isEmpty && !model.searchResults.isEmpty

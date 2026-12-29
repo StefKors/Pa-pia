@@ -13,7 +13,26 @@ Open any result to view definitions, synonyms, and related words so you can move
 
 <img src="https://stefkors.com/api/platform/index.svg?os=macos,ios" />
 
-<img alt="Screenshot of Papia" src="Images/Screenshot-1.png">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/frames/iphone-6.9/dark/02-results_framed.png">
+    <img alt="Search results in Pápia" src="Screenshots/frames/iphone-6.9/light/02-results_framed.png" width="32%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/frames/iphone-6.9/dark/03-filter_framed.png">
+    <img alt="Results filtered to Wordle words" src="Screenshots/frames/iphone-6.9/light/03-filter_framed.png" width="32%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/frames/iphone-6.9/dark/04-detail_framed.png">
+    <img alt="Definitions and synonyms of a word" src="Screenshots/frames/iphone-6.9/light/04-detail_framed.png" width="32%">
+  </picture>
+</p>
+
+<p align="center">
+  <img alt="Badges for the Wordle, Scrabble, CrossPlay and Bongo word lists" src="Screenshots/elements/badges-tossed.png" width="360">
+</p>
+
+The images come from a script; see [Scripts/screenshots](Scripts/screenshots/README.md).
 
 ## Features
 

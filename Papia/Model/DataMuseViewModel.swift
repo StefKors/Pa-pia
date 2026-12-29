@@ -223,6 +223,12 @@ require that the results are spelled similarly to this string of characters, or 
             return []
         }
 
+        #if DEBUG
+        if ScreenshotState.current != nil {
+            return ScreenshotState.definitions(search: normalizedSearch)
+        }
+        #endif
+
         var result: [DataMuseDefinition] = []
         do {
             result = try await client.send(
@@ -266,6 +272,12 @@ require that the results are spelled similarly to this string of characters, or 
         if normalizedSearch.isEmpty {
             return []
         }
+
+        #if DEBUG
+        if ScreenshotState.current != nil {
+            return await ScreenshotState.words(scope: scope, search: normalizedSearch)
+        }
+        #endif
 
         let clampedMax = min(max(maxResults, 1), maxResultsLimit)
 
